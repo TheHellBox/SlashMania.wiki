@@ -35,7 +35,7 @@ Now, you probably want to render something into it. The algorhytm is simple:
 Enumerate swapchain images
 Get image you need using acquire_image function
 From enumerated swapchain images, get the image with id you get from acquire_image
-wait for it
+wait for image
 ```
 
 Or, if we write it as code:
