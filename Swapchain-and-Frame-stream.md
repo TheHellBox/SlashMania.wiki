@@ -65,7 +65,7 @@ pub fn draw(&mut self){
         let color = unsafe{
             glium::texture::texture2d::Texture2d::from_id(
                 &self.context,
-                glium::texture::SrgbFormat::U8U8U8,
+                glium::texture::UncompressedFloatFormat::U8U8U8U8,
                 swapchain_image,
                 false,
                 glium::texture::MipmapsOption::NoMipmap,
