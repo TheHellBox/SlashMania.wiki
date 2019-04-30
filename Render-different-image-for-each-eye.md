@@ -2,7 +2,7 @@
 Right now there is two approaches to do it:
 
 * Create 2 swapchains with array size of 1
-* Create 1 swapchain with awway size 2 and use Texture2dArray
+* Create 1 swapchain with array size 2 and use Texture2dArray
 
 ## Create 2 swapchains with array size of 1
 
@@ -19,7 +19,7 @@ let right_subimage: xr::SwapchainSubImage<xr::OpenGL> = openxr::SwapchainSubImag
     .image_rect(eye_rect);
 ```
 
-## Create 1 swapchain with awway size 2 and use Texture2dArray
+## Create 1 swapchain with array size 2 and use Texture2dArray
 
 This method is much better, but it haven't been used at the moment this article was written. First, we create a single swapchain like this:
 ```rust
