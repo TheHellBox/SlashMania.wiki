@@ -15,7 +15,7 @@ pub fn create_swapchain(&mut self){
 
     let swapchain_create_info: xr::SwapchainCreateInfo<xr::OpenGL> = xr::SwapchainCreateInfo{
         create_flags: xr::SwapchainCreateFlags::EMPTY,
-        usage_flags: xr::SwapchainUsageFlags::COLOR_ATTACHMENT,
+        usage_flags: xr::SwapchainUsageFlags::COLOR_ATTACHMENT | xr::SwapchainUsageFlags::SAMPLED,
         format: GL_RGBA8,
         sample_count: 1,
         // NOTE: Use correct resolution
@@ -61,11 +61,11 @@ pub fn draw(&mut self){
         self.xr.frame_stream_begin();
         println!("Rendering!");
         let color = unsafe{
-            glium::texture::srgb_texture2d::SrgbTexture2d::from_id(
+            glium::texture::texture2d::Texture2d::from_id(
                 &self.context,
                 glium::texture::SrgbFormat::U8U8U8,
                 swapchain_image,
-                true,
+                false,
                 glium::texture::MipmapsOption::NoMipmap,
                 glium::texture::Dimensions::Texture2d{width: 800, height: 600}
             )
