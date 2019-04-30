@@ -1,5 +1,7 @@
 To render an image, we have to work with swapchain and framestream. Swapchan is an list of images to render into. So let's start with it.
 
+![](https://i.imgur.com/TrdkNNv.png)
+
 # Swapchain
 
 The first thing you have to know - swapchain creation is expensive. So you probably need to create it only once and then reuse it as much as possible. The best time to initialize swapchain - RUNNING session state. This is an example code to create swapchain
