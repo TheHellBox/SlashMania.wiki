@@ -5,7 +5,7 @@ Right now there is two approaches to do it:
 * Create 1 swapchain with array size 2 and use Texture2dArray
 
 ## Create 2 swapchains with array size of 1
-
+![](https://i.imgur.com/JKIkjFO.png)
 This method was used in HelloXR example, and Monado's simple example. Basicly, you just create 2 swapchains, and use each swapchain for each eye.
 This approach has some downsides, and I cannot recommend it for anyone, but it works.
 
@@ -20,7 +20,7 @@ let right_subimage: xr::SwapchainSubImage<xr::OpenGL> = openxr::SwapchainSubImag
 ```
 
 ## Create 1 swapchain with array size 2 and use Texture2dArray
-
+![](https://i.imgur.com/PVNdo2c.png)
 This method is much better, but it haven't been used at the moment this article was written. First, we create a single swapchain like this:
 ```rust
 let swapchain_create_info: xr::SwapchainCreateInfo<xr::OpenGL> = xr::SwapchainCreateInfo{
