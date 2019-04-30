@@ -9,6 +9,16 @@ Right now there is two approaches to do it:
 This method was used in HelloXR example, and Monado's simple example. Basicly, you just create 2 swapchains, and use each swapchain for each eye.
 This approach has some downsides, and I cannot recommend it for anyone, but it works.
 
+To display such image, you should edit subimages at frame stream end
+```rust
+let left_subimage: xr::SwapchainSubImage<xr::OpenGL> = openxr::SwapchainSubImage::new()
+    .swapchain(swap_chain_left)
+    .image_rect(eye_rect);
+let right_subimage: xr::SwapchainSubImage<xr::OpenGL> = openxr::SwapchainSubImage::new()
+    .swapchain(swap_chain_right)
+    .image_rect(eye_rect);
+```
+
 ## Create 1 swapchain with awway size 2 and use Texture2dArray
 
 This method is much better, but it haven't been used at the moment this article was written. First, we create a single swapchain like this:
