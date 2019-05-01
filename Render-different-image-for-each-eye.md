@@ -4,10 +4,11 @@ Right now there is two approaches to do it:
 * Create 2 swapchains with array size of 1
 * Create 1 swapchain with array size 2 and use Texture2dArray
 
+Both approaches works fine, so choose what you want.
+
 ## Create 2 swapchains with array size of 1
 ![](https://i.imgur.com/JKIkjFO.png)
 This method was used in HelloXR example, and Monado's simple example. Basicly, you just create 2 swapchains, and use each swapchain for each eye.
-This approach has some downsides, and I cannot recommend it for anyone, but it works.
 
 To display such image, you should edit subimages at frame stream end
 ```rust
