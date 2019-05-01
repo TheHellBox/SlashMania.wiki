@@ -22,7 +22,7 @@ let right_subimage: xr::SwapchainSubImage<xr::OpenGL> = openxr::SwapchainSubImag
 
 ## Create 1 swapchain with array size 2 and use Texture2dArray
 ![](https://i.imgur.com/PVNdo2c.png)
-This method is much better, but it haven't been used at the moment this article was written. First, we create a single swapchain like this:
+This method is a bit better, but it haven't been used at the moment this article was written. First, we create a single swapchain like this:
 ```rust
 let swapchain_create_info: xr::SwapchainCreateInfo<xr::OpenGL> = xr::SwapchainCreateInfo{
     create_flags: xr::SwapchainCreateFlags::EMPTY,
