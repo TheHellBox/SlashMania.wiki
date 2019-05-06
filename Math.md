@@ -3,31 +3,34 @@ A few examples of basic OpenXR math
 # Projection from FOV
 
 ```rust
-fn projection_opengl(left: f32, right: f32, up: f32, down: f32, znear: f32) -> Projective3<f32> {
+fn projection_opengl(left: f32, right: f32, up: f32, down: f32, znear: f32) -> Matrix4<f32> {
     let tan_angle_width = right - left;
     let tan_angle_height = up - down;
 
     let half_width = 2.0 / tan_angle_width;
     let half_height = 2.0 / tan_angle_height;
 
-    Projective3::from_matrix_unchecked(Matrix4::new(
+    Matrix4::new(
         half_width,
         0.0,
+        (right + left) / tan_angle_width,
         0.0,
-        0.0,
+
         0.0,
         half_height,
-        0.0,
-        0.0,
-        (right + left) / tan_angle_width,
         (up + down) / tan_angle_height,
-        -1.0,
-        -1.0,
+        0.0,
+
         0.0,
         0.0,
+        -1.0,
         -(znear * 2.0),
+
         0.0,
-    ))
+        0.0,
+        -1.0,
+        0.0,
+    )
 }
 
 pub fn projection_opengl_fov(fov: xr::Fovf, znear: f32) -> Projective3<f32> {
