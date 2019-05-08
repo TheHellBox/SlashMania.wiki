@@ -1,5 +1,6 @@
 * Environments and themes
    - Moddable gltf + shaders?
+   - Separate sound effect themes
 * Song definitions
    - Each note has an arrival time, a continuous 2D rotation, and a fixed velocity
    - Note layouts:
